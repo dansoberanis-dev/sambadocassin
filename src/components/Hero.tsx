@@ -118,16 +118,16 @@ export function Hero() {
 
   return (
     <section id="capa" className="relative flex min-h-svh items-center justify-center overflow-hidden pb-28 pt-28">
-      {/* Fundo com efeito Ken Burns */}
+      {/* Fundo estatico: ja inicia no enquadramento final, elevado para liberar o rosto */}
       <div aria-hidden="true" className="absolute inset-0">
         <img
           src={heroSrc}
           alt=""
           fetchPriority="high"
           onError={() => setHeroIndex((i) => (i < HERO_SOURCES.length - 1 ? i + 1 : i))}
-          className="animate-kenburns size-full object-cover object-[50%_50%] md:object-[50%_72%]"
+          className="hero-background-image size-full object-cover object-[50%_50%] md:object-[50%_100%]"
         />
-        <div className="absolute inset-0 bg-linear-to-b from-ink-950/80 via-ink-950/50 to-ink-900" />
+        <div className="absolute inset-0 bg-linear-to-b from-ink-950/80 via-ink-950/50 to-ink-950" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_10%,rgba(7,5,4,0.85)_80%)]" />
       </div>
 

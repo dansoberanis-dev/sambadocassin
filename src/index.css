@@ -146,6 +146,12 @@
     backdrop-filter: blur(16px);
   }
 
+  /* Deslocamento fixo: o fade inferior preenche a borda que fica exposta. */
+  .hero-background-image {
+    transform: translate3d(0, -6%, 0) scale(1.03);
+    transform-origin: center center;
+  }
+
   .field {
     width: 100%;
     min-width: 0;
@@ -321,7 +327,7 @@
 /* =========================================================
    ANIMAÇÕES CONTÍNUAS
    ========================================================= */
-.animate-kenburns { animation: kenburns 24s ease-out both; }
+
 .animate-marquee { animation: marquee 38s linear infinite; }
 .animate-marquee-reverse { animation: marquee 46s linear infinite reverse; }
 .animate-eq { animation: equalizer 1s ease-in-out infinite; transform-origin: bottom; }
@@ -337,10 +343,6 @@
 @keyframes shine {
   from { background-position: 0% 50%; }
   to { background-position: -200% 50%; }
-}
-@keyframes kenburns {
-  from { transform: scale(1.18) translate3d(0, 2%, 0); }
-  to { transform: scale(1.03) translate3d(0, 0, 0); }
 }
 @keyframes marquee {
   from { transform: translate3d(0, 0, 0); }
@@ -389,7 +391,7 @@
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { visibility: visible !important; animation: none !important; }
-  .animate-kenburns,
+
   .animate-marquee,
   .animate-marquee-reverse,
   .animate-float,
