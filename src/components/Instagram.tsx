@@ -1,65 +1,64 @@
-import { useEffect, useState } from 'react';
-import { Heart, MessageCircle } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, X, ZoomIn } from 'lucide-react';
 import { config } from '@/data/config';
 import { Reveal } from './Reveal';
 import { InstagramIcon } from './BrandIcons';
 
-type FeedPost = {
-  id: string;
-  image: string;
-  url?: string;
-  likes?: string;
-  comments?: string;
-};
+const PHOTO_NUMBERS = [
+  12, 13, 14, 15, 17, 19, 20, 21, 23, 28,
+  29, 30, 36, 40, 45, 64, 89, 98, 99, 101,
+];
+const PREVIEW_COUNT = 6;
 
-type FeedResponse = {
-  configured?: boolean;
-  posts?: FeedPost[];
-  profile?: {
-    username?: string;
-    followersCount?: number;
-    mediaCount?: number;
-  } | null;
-};
+const galleryPhotos = PHOTO_NUMBERS.map((number, index) => ({
+  src: `/images/galeria/galeria-${String(number).padStart(3, '0')}.webp`,
+  alt: `Foto ${index + 1} da galeria do Samba do Cassin`,
+}));
 
-function formatCompactCount(value: number) {
-  return new Intl.NumberFormat('pt-BR', {
-    notation: 'compact',
-    maximumFractionDigits: 1,
-  }).format(value);
-}
-
+/** Galeria local que ocupa a antiga seção do Instagram. */
 export function Instagram() {
   const { instagram, instagramHandle } = config.social;
-  const [livePosts, setLivePosts] = useState<FeedPost[] | null>(null);
-  const [liveStats, setLiveStats] = useState<string | null>(null);
+  const [expanded, setExpanded] = useState(false);
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const touchStartX = useRef<number | null>(null);
 
-  useEffect(() => {
-    const controller = new AbortController();
-
-    fetch('/api/instagram', { signal: controller.signal, headers: { Accept: 'application/json' } })
-      .then(async (response) => {
-        if (!response.ok) return null;
-        return (await response.json()) as FeedResponse;
-      })
-      .then((data) => {
-        if (!data?.configured) return;
-        if (Array.isArray(data.posts)) setLivePosts(data.posts);
-
-        const followers = data.profile?.followersCount;
-        const media = data.profile?.mediaCount;
-        if (typeof followers === 'number' && typeof media === 'number') {
-          setLiveStats(`${formatCompactCount(media)} publicações • ${formatCompactCount(followers)} seguidores`);
-        }
-      })
-      .catch(() => {
-        // Em npm run dev sem Vercel Functions, mantém os cards de fallback do config.ts.
-      });
-
-    return () => controller.abort();
+  const closeLightbox = useCallback(() => setActiveIndex(null), []);
+  const showPrevious = useCallback(() => {
+    setActiveIndex((current) =>
+      current === null ? null : (current - 1 + galleryPhotos.length) % galleryPhotos.length
+    );
+  }, []);
+  const showNext = useCallback(() => {
+    setActiveIndex((current) =>
+      current === null ? null : (current + 1) % galleryPhotos.length
+    );
   }, []);
 
-  const posts: FeedPost[] = livePosts ?? config.instagramPosts.map((post, i) => ({ id: `fallback-${i}`, ...post }));
+  useEffect(() => {
+    if (activeIndex === null) return;
+
+    const previousOverflow = document.body.style.overflow;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') closeLightbox();
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        showPrevious();
+      }
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        showNext();
+      }
+    };
+
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [activeIndex, closeLightbox, showNext, showPrevious]);
+
+  const visiblePhotos = expanded ? galleryPhotos : galleryPhotos.slice(0, PREVIEW_COUNT);
 
   return (
     <section id="instagram" className="relative overflow-hidden bg-ink-900 py-24">
@@ -79,7 +78,7 @@ export function Instagram() {
               <div>
                 <p className="font-display text-sm tracking-[0.35em] text-gold-400">SIGA NO INSTAGRAM</p>
                 <h2 className="font-display text-3xl tracking-wide text-cream md:text-4xl">{instagramHandle}</h2>
-                <p className="text-sm text-white/50">{liveStats ?? config.instagramStats}</p>
+                <p className="text-sm text-white/50">{config.instagramStats}</p>
               </div>
             </div>
             <a href={instagram} target="_blank" rel="noopener noreferrer" className="btn-gold">
@@ -90,53 +89,118 @@ export function Instagram() {
         </Reveal>
 
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:gap-3 lg:grid-cols-6">
-          {posts.length === 0 ? (
-            <p className="col-span-full rounded-xl border border-white/10 bg-ink-800/50 p-8 text-center text-sm text-white/60">
-              Novas publicações aparecerão aqui em breve.
-            </p>
-          ) : (
-            posts.map((post, i) => (
-              <Reveal key={post.id || `${post.image}-${i}`} animation="zoomIn" delay={i * 120}>
-                <a
-                  href={post.url || instagram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group relative block aspect-square overflow-hidden rounded-xl bg-ink-800"
-                  aria-label="Ver publicação no Instagram"
-                >
-                  <img
-                    src={post.image}
-                    alt=""
-                    loading="lazy"
-                    className="size-full object-cover transition-transform duration-700 group-hover:scale-110"
-                  />
-                  {post.likes || post.comments ? (
-                    <span className="absolute inset-0 flex items-center justify-center gap-5 bg-ink-950/60 text-sm font-bold text-cream opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                      {post.likes && (
-                        <span className="flex items-center gap-1.5">
-                          <Heart className="size-5 fill-current" />
-                          {post.likes}
-                        </span>
-                      )}
-                      {post.comments && (
-                        <span className="flex items-center gap-1.5">
-                          <MessageCircle className="size-5 fill-current" />
-                          {post.comments}
-                        </span>
-                      )}
-                    </span>
-                  ) : (
-                    <span className="absolute inset-0 flex items-center justify-center bg-ink-950/60 font-display tracking-[0.18em] text-cream opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                      VER PUBLICAÇÃO
-                    </span>
-                  )}
-                  <InstagramIcon className="absolute right-2.5 top-2.5 size-5 text-white/85 drop-shadow" />
-                </a>
-              </Reveal>
-            ))
-          )}
+          {visiblePhotos.map((photo, photoIndex) => (
+            <Reveal key={photo.src} animation="zoomIn" delay={(photoIndex % 6) * 90}>
+              <button
+                type="button"
+                onClick={() => setActiveIndex(photoIndex)}
+                aria-label={`Ampliar foto ${photoIndex + 1} da galeria`}
+                className="group relative block aspect-square w-full cursor-zoom-in overflow-hidden rounded-xl bg-ink-800 shadow-[0_12px_30px_rgba(0,0,0,0.24)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-400"
+              >
+                <img
+                  src={photo.src}
+                  alt=""
+                  aria-hidden="true"
+                  loading={photoIndex < PREVIEW_COUNT ? 'eager' : 'lazy'}
+                  decoding="async"
+                  className="size-full object-cover transition-transform duration-700 group-hover:scale-110"
+                />
+                <span className="pointer-events-none absolute inset-0 rounded-xl border border-white/10 transition-colors duration-500 group-hover:border-gold-500/70" />
+                <span className="pointer-events-none absolute right-2.5 top-2.5 rounded-full bg-ink-950/50 p-1.5 text-white/85 opacity-90 transition group-hover:bg-gold-500 group-hover:text-ink-950">
+                  <InstagramIcon className="size-4" />
+                </span>
+                <span className="pointer-events-none absolute inset-0 flex items-center justify-center bg-ink-950/45 text-gold-300 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                  <ZoomIn className="size-8" />
+                </span>
+              </button>
+            </Reveal>
+          ))}
         </div>
+
+        <Reveal animation="fadeInUp" className="mt-9 flex justify-center">
+          <button
+            type="button"
+            onClick={() => setExpanded((current) => !current)}
+            aria-expanded={expanded}
+            className="btn-outline"
+          >
+            {expanded ? 'Mostrar menos' : 'Ver a galeria completa'}
+            {expanded ? <ChevronUp className="size-4" /> : <ChevronDown className="size-4" />}
+          </button>
+        </Reveal>
       </div>
+
+      {activeIndex !== null && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Galeria de fotos"
+          className="fixed inset-0 z-[90] flex items-center justify-center bg-ink-950/95 px-3 py-16 backdrop-blur-md"
+          onClick={closeLightbox}
+        >
+          <button
+            type="button"
+            onClick={(event) => {
+              event.stopPropagation();
+              closeLightbox();
+            }}
+            aria-label="Fechar galeria"
+            className="absolute right-4 top-4 z-20 flex size-12 items-center justify-center rounded-full border border-white/15 text-cream transition hover:border-gold-500 hover:bg-gold-500 hover:text-ink-950 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-400"
+          >
+            <X className="size-6" />
+          </button>
+
+          <button
+            type="button"
+            onClick={(event) => {
+              event.stopPropagation();
+              showPrevious();
+            }}
+            aria-label="Foto anterior"
+            className="absolute left-2 z-20 flex size-12 items-center justify-center rounded-full border border-white/20 bg-ink-900/70 text-cream transition hover:border-gold-500 hover:bg-gold-500 hover:text-ink-950 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-400 md:left-6"
+          >
+            <ChevronLeft className="size-6" />
+          </button>
+
+          <figure
+            className="animate-lightbox mx-auto flex max-w-[calc(100vw-8rem)] items-center justify-center sm:max-w-[82vw] xl:max-w-6xl"
+            style={{ touchAction: 'pan-y' }}
+            onClick={(event) => event.stopPropagation()}
+            onTouchStart={(event) => {
+              touchStartX.current = event.touches[0]?.clientX ?? null;
+            }}
+            onTouchEnd={(event) => {
+              const startX = touchStartX.current;
+              const endX = event.changedTouches[0]?.clientX;
+              touchStartX.current = null;
+              if (startX === null || endX === undefined) return;
+
+              const distance = endX - startX;
+              if (Math.abs(distance) < 45) return;
+              if (distance > 0) showPrevious();
+              else showNext();
+            }}
+          >
+            <img
+              src={galleryPhotos[activeIndex].src}
+              alt={galleryPhotos[activeIndex].alt}
+              className="max-h-[78vh] max-w-full rounded-xl object-contain shadow-2xl"
+            />
+          </figure>
+
+          <button
+            type="button"
+            onClick={(event) => {
+              event.stopPropagation();
+              showNext();
+            }}
+            aria-label="Próxima foto"
+            className="absolute right-2 z-20 flex size-12 items-center justify-center rounded-full border border-white/20 bg-ink-900/70 text-cream transition hover:border-gold-500 hover:bg-gold-500 hover:text-ink-950 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-400 md:right-6"
+          >
+            <ChevronRight className="size-6" />
+          </button>
+        </div>
+      )}
     </section>
   );
 }

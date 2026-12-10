@@ -7,8 +7,8 @@ import { ResumoFimDeSemana } from './components/ResumoFimDeSemana';
 import { Lancamento } from './components/Lancamento';
 import { Discografia } from './components/Discografia';
 import { Bio } from './components/Bio';
-import { Contrate } from './components/Contrate';
 import { Instagram } from './components/Instagram';
+import { Contrate } from './components/Contrate';
 import { Footer } from './components/Footer';
 import { FloatingButtons } from './components/FloatingButtons';
 import { MusicPlayer } from './components/MusicPlayer';
@@ -16,7 +16,7 @@ import { AgendaProvider } from './contexts/AgendaContext';
 
 /**
  * Site do grupo — estrutura inspirada em pericles.com.br:
- * Capa → Agenda (carrossel automático) → Resumo do fim de semana → Lançamento → Discografia → Bio → Contrate → Instagram
+ * Capa → Agenda → Resumo → Lançamento → Discografia → Bio → Instagram/Galeria → Contrate
  *
  * 👉 Para editar textos, shows, fotos e contatos, abra: src/data/config.ts
  */
@@ -34,8 +34,8 @@ export default function App() {
           <Lancamento />
           <Discografia />
           <Bio />
-          <Contrate />
           <Instagram />
+          <Contrate />
         </main>
         <Footer />
         <FloatingButtons />
