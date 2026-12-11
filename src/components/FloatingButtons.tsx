@@ -1,16 +1,28 @@
+import { useRef } from 'react';
 import { ArrowUp } from 'lucide-react';
 import { config } from '@/data/config';
 import { whatsappLink } from '@/utils/helpers';
 import { useScrolled } from '@/hooks/hooks';
+import { useFooterBoundary } from '@/hooks/useFooterBoundary';
 import { cn } from '@/utils/cn';
 import { WhatsAppIcon } from './BrandIcons';
 
-/** Botão flutuante do WhatsApp + voltar ao topo */
+/** Botão flutuante do WhatsApp + voltar ao topo, limitado pelo footer. */
 export function FloatingButtons() {
   const show = useScrolled(700);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const footerBoundary = useFooterBoundary(containerRef);
 
   return (
-    <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3">
+    <div
+      ref={containerRef}
+      aria-hidden={footerBoundary.hidden}
+      style={{
+        ...(footerBoundary.bottom === null ? {} : { bottom: `${footerBoundary.bottom}px` }),
+        ...(footerBoundary.hidden ? { opacity: 0, pointerEvents: 'none' as const, visibility: 'hidden' as const } : {}),
+      }}
+      className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3 transition-opacity duration-150"
+    >
       <button
         type="button"
         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}

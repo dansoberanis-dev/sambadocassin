@@ -70,8 +70,6 @@ export function Footer() {
           </div>
         </div>
 
-        <div data-music-player-dock className="flex h-16 items-center md:hidden" aria-hidden="true" />
-
         <div className="mt-14 border-t border-white/10 pt-10">
           <p className="mb-5 text-center font-display text-sm tracking-[0.35em] text-white/40">OUÇA EM TODAS AS PLATAFORMAS</p>
           <StreamingButtons compact />

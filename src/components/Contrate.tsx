@@ -75,7 +75,7 @@ export function Contrate() {
   const today = new Date().toISOString().split('T')[0];
 
   return (
-    <section id="contrate" className="relative scroll-mt-16 overflow-hidden py-24 md:py-32">
+    <section id="contrate" className="relative scroll-mt-16 overflow-hidden pt-24 pb-36 md:pt-32 md:pb-36">
       {/* Fundo */}
       <div aria-hidden="true" className="absolute inset-0">
         <img src={config.contrateImage} alt="" loading="lazy" className="size-full object-cover" />
