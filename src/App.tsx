@@ -9,18 +9,19 @@ import { Discografia } from './components/Discografia';
 import { Bio } from './components/Bio';
 import { Instagram } from './components/Instagram';
 import { Contrate } from './components/Contrate';
+import { GaleriaPage } from './components/GaleriaPage';
 import { Footer } from './components/Footer';
 import { FloatingButtons } from './components/FloatingButtons';
 import { MusicPlayer } from './components/MusicPlayer';
 import { AgendaProvider } from './contexts/AgendaContext';
 
 /**
- * Site do grupo — estrutura inspirada em pericles.com.br:
- * Capa → Agenda → Resumo → Lançamento → Discografia → Bio → Instagram/Galeria → Contrate
- *
- * 👉 Para editar textos, shows, fotos e contatos, abra: src/data/config.ts
+ * O caminho /galeria abre a página independente; a rota principal mantém a home.
  */
 export default function App() {
+  const currentPath = window.location.pathname.replace(/\/+$/, '') || '/';
+  if (currentPath === '/galeria') return <GaleriaPage />;
+
   return (
     <AgendaProvider>
       <div className="overflow-x-clip">
