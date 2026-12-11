@@ -88,7 +88,7 @@ export function Instagram() {
           </header>
         </Reveal>
 
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:gap-3 lg:grid-cols-6">
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:gap-3">
           {visiblePhotos.map((photo, photoIndex) => (
             <Reveal key={photo.src} animation="zoomIn" delay={(photoIndex % 6) * 90}>
               <button
