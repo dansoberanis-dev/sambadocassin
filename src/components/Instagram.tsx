@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, X, ZoomIn } from 'lucide-react';
 import { config } from '@/data/config';
 import { Reveal } from './Reveal';
+import { SectionTitle } from './SectionTitle';
 import { InstagramIcon } from './BrandIcons';
 
 const PHOTO_NUMBERS = [
@@ -73,8 +74,10 @@ export function Instagram() {
   return (
     <section id="instagram" className="relative overflow-hidden bg-ink-900 py-24">
       <div className="relative mx-auto max-w-7xl px-5 md:px-8">
+        <SectionTitle title="Galeria" className="mb-8 md:mb-10" />
+
         <Reveal animation="fadeInUp">
-          <header className="mb-10 flex flex-col items-center justify-between gap-6 text-center md:flex-row md:text-left">
+          <header className="mb-8 flex flex-col items-center justify-between gap-6 text-center md:flex-row md:text-left">
             <div className="flex flex-col items-center gap-4 md:flex-row">
               <div className="rounded-full bg-[conic-gradient(from_180deg,#f9ce34,#ee2a7b,#6228d7,#f9ce34)] p-[3px]">
                 <img
@@ -86,7 +89,6 @@ export function Instagram() {
                 />
               </div>
               <div>
-                <p className="font-display text-sm tracking-[0.35em] text-gold-400">SIGA NO INSTAGRAM</p>
                 <h2 className="font-display text-3xl tracking-wide text-cream md:text-4xl">{instagramHandle}</h2>
                 <p className="text-sm text-white/50">{config.instagramStats}</p>
               </div>
@@ -122,9 +124,6 @@ export function Instagram() {
                   className="block h-auto w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                 />
                 <span className="pointer-events-none absolute inset-0 rounded-xl border border-white/10 transition-colors duration-500 group-hover:border-gold-500/70" />
-                <span className="pointer-events-none absolute right-2.5 top-2.5 rounded-full bg-ink-950/50 p-1.5 text-white/85 opacity-90 transition group-hover:bg-gold-500 group-hover:text-ink-950">
-                  <InstagramIcon className="size-4" />
-                </span>
                 <span className="pointer-events-none absolute inset-0 flex items-center justify-center bg-ink-950/45 text-gold-300 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                   <ZoomIn className="size-8" />
                 </span>
