@@ -15,9 +15,19 @@ const galleryPhotos = PHOTO_NUMBERS.map((number, index) => ({
   alt: `Foto ${index + 1} da galeria do Samba do Cassin`,
 }));
 
+function shufflePhotos<T>(items: T[]): T[] {
+  const shuffled = [...items];
+  for (let index = shuffled.length - 1; index > 0; index -= 1) {
+    const swapIndex = Math.floor(Math.random() * (index + 1));
+    [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
+  }
+  return shuffled;
+}
+
 /** Galeria local que ocupa a antiga seção do Instagram. */
 export function Instagram() {
   const { instagram, instagramHandle } = config.social;
+  const [photos] = useState(() => shufflePhotos(galleryPhotos));
   const [expanded, setExpanded] = useState(false);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const touchStartX = useRef<number | null>(null);
@@ -25,14 +35,14 @@ export function Instagram() {
   const closeLightbox = useCallback(() => setActiveIndex(null), []);
   const showPrevious = useCallback(() => {
     setActiveIndex((current) =>
-      current === null ? null : (current - 1 + galleryPhotos.length) % galleryPhotos.length
+      current === null ? null : (current - 1 + photos.length) % photos.length
     );
-  }, []);
+  }, [photos]);
   const showNext = useCallback(() => {
     setActiveIndex((current) =>
-      current === null ? null : (current + 1) % galleryPhotos.length
+      current === null ? null : (current + 1) % photos.length
     );
-  }, []);
+  }, [photos]);
 
   useEffect(() => {
     if (activeIndex === null) return;
@@ -58,7 +68,7 @@ export function Instagram() {
     };
   }, [activeIndex, closeLightbox, showNext, showPrevious]);
 
-  const visiblePhotos = expanded ? galleryPhotos : galleryPhotos.slice(0, PREVIEW_COUNT);
+  const visiblePhotos = expanded ? photos : photos.slice(0, PREVIEW_COUNT);
 
   return (
     <section id="instagram" className="relative overflow-hidden bg-ink-900 py-24">
@@ -88,14 +98,20 @@ export function Instagram() {
           </header>
         </Reveal>
 
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:gap-3">
+        {/* Mosaico masonry: cada foto preserva sua proporcao e se encaixa em colunas. */}
+        <div className="columns-2 gap-2 sm:columns-3 md:gap-3">
           {visiblePhotos.map((photo, photoIndex) => (
-            <Reveal key={photo.src} animation="zoomIn" delay={(photoIndex % 6) * 90}>
+            <Reveal
+              key={photo.src}
+              animation="zoomIn"
+              delay={(photoIndex % 6) * 90}
+              className="mb-2 break-inside-avoid sm:mb-3"
+            >
               <button
                 type="button"
                 onClick={() => setActiveIndex(photoIndex)}
                 aria-label={`Ampliar foto ${photoIndex + 1} da galeria`}
-                className="group relative block aspect-square w-full cursor-zoom-in overflow-hidden rounded-xl bg-ink-800 shadow-[0_12px_30px_rgba(0,0,0,0.24)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-400"
+                className="group relative block h-auto w-full cursor-zoom-in overflow-hidden rounded-xl bg-ink-800 shadow-[0_12px_30px_rgba(0,0,0,0.24)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-400"
               >
                 <img
                   src={photo.src}
@@ -103,7 +119,7 @@ export function Instagram() {
                   aria-hidden="true"
                   loading={photoIndex < PREVIEW_COUNT ? 'eager' : 'lazy'}
                   decoding="async"
-                  className="size-full object-cover transition-transform duration-700 group-hover:scale-110"
+                  className="block h-auto w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                 />
                 <span className="pointer-events-none absolute inset-0 rounded-xl border border-white/10 transition-colors duration-500 group-hover:border-gold-500/70" />
                 <span className="pointer-events-none absolute right-2.5 top-2.5 rounded-full bg-ink-950/50 p-1.5 text-white/85 opacity-90 transition group-hover:bg-gold-500 group-hover:text-ink-950">
@@ -182,8 +198,8 @@ export function Instagram() {
             }}
           >
             <img
-              src={galleryPhotos[activeIndex].src}
-              alt={galleryPhotos[activeIndex].alt}
+              src={photos[activeIndex].src}
+              alt={photos[activeIndex].alt}
               className="max-h-[78vh] max-w-full rounded-xl object-contain shadow-2xl"
             />
           </figure>
