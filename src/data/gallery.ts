@@ -10,10 +10,29 @@ const PHOTO_NUMBERS = [
 
 export const PREVIEW_COUNT = 6;
 
-export const GALLERY_PHOTOS: GalleryPhoto[] = PHOTO_NUMBERS.map((number, index) => ({
+/** Pool original do preview: continua com 20 fotos; só 6 aparecem na home. */
+export const HOME_PREVIEW_PHOTOS: GalleryPhoto[] = PHOTO_NUMBERS.map((number, index) => ({
   src: `/images/galeria/galeria-${String(number).padStart(3, '0')}.webp`,
   alt: `Foto ${index + 1} da galeria do Samba do Cassin`,
 }));
+
+/** Oito fotos novas, exibidas na página dedicada da galeria. */
+const EXTRA_GALLERY_PHOTOS: GalleryPhoto[] = [
+  { src: '/images/galeria/galeria-extra-01.webp', alt: 'Roda de samba vista de cima, com o público ao redor' },
+  { src: '/images/galeria/galeria-extra-02.webp', alt: 'Roda de samba cercada pelo público no salão' },
+  { src: '/images/galeria/galeria-extra-03.webp', alt: 'Músicos e público reunidos em uma roda de samba' },
+  { src: '/images/galeria/galeria-extra-04.webp', alt: 'Samba ao vivo em um bar, com músicos e público' },
+  { src: '/images/galeria/galeria-extra-05.webp', alt: 'Vista superior dos músicos tocando para a roda' },
+  { src: '/images/galeria/galeria-extra-06.webp', alt: 'Cassin cantando e tocando cavaquinho' },
+  { src: '/images/galeria/galeria-extra-07.webp', alt: 'Cassin tocando cavaquinho visto de lado' },
+  { src: '/images/galeria/galeria-extra-08.webp', alt: 'Cantor interagindo com o público durante o samba' },
+];
+
+/** Página completa: 20 fotos originais + as 8 fotos adicionadas. */
+export const GALLERY_PHOTOS: GalleryPhoto[] = [
+  ...HOME_PREVIEW_PHOTOS,
+  ...EXTRA_GALLERY_PHOTOS,
+];
 
 /** Embaralha sem modificar a lista original; a ordem fica estável durante a visita. */
 export function shufflePhotos<T>(items: readonly T[]): T[] {

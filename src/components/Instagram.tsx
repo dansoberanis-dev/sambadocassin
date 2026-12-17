@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react';
 import { ChevronRight, ZoomIn } from 'lucide-react';
 import { config } from '@/data/config';
-import { GALLERY_PHOTOS, PREVIEW_COUNT, PREVIEW_MOSAIC_SLOTS, shufflePhotos } from '@/data/gallery';
+import { HOME_PREVIEW_PHOTOS, PREVIEW_COUNT, PREVIEW_MOSAIC_SLOTS, shufflePhotos } from '@/data/gallery';
 import { Reveal } from './Reveal';
 import { SectionTitle } from './SectionTitle';
 import { InstagramIcon } from './BrandIcons';
@@ -10,7 +10,7 @@ import { PhotoLightbox } from './PhotoLightbox';
 /** Preview compacto da galeria na home; a pagina completa fica em /galeria. */
 export function Instagram() {
   const { instagram, instagramHandle } = config.social;
-  const [photos] = useState(() => shufflePhotos(GALLERY_PHOTOS));
+  const [photos] = useState(() => shufflePhotos(HOME_PREVIEW_PHOTOS));
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
   const closeLightbox = useCallback(() => setActiveIndex(null), []);
