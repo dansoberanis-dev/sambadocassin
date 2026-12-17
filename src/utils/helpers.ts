@@ -3,11 +3,17 @@ import { config, type Show } from '@/data/config';
 /** Duração (ms) da tela de abertura — as animações da capa começam depois dela */
 export const INTRO_DELAY = 1300;
 
+/**
+ * Oculta temporariamente o resumo do fim de semana até o material ficar pronto.
+ * Troque para true para restaurar a seção e seu link de navegação, sem reconstruí-los.
+ */
+export const SHOW_WEEKEND_RECAP = false;
+
 /** Itens do menu (o id precisa ser igual ao id da seção) */
 export const NAV_LINKS = [
   { id: 'capa', label: 'Capa' },
   { id: 'agenda', label: 'Agenda' },
-  { id: 'resumo-do-fim-de-semana', label: 'Resumo' },
+  ...(SHOW_WEEKEND_RECAP ? [{ id: 'resumo-do-fim-de-semana', label: 'Resumo' }] : []),
   { id: 'lancamento', label: 'Lançamento' },
   { id: 'discografia', label: 'Discografia' },
   { id: 'bio', label: 'Bio' },

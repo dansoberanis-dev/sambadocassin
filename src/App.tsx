@@ -14,6 +14,7 @@ import { Footer } from './components/Footer';
 import { FloatingButtons } from './components/FloatingButtons';
 import { MusicPlayer } from './components/MusicPlayer';
 import { AgendaProvider } from './contexts/AgendaContext';
+import { SHOW_WEEKEND_RECAP } from './utils/helpers';
 
 /**
  * O caminho /galeria abre a página independente; a rota principal mantém a home.
@@ -31,7 +32,8 @@ export default function App() {
           <Hero />
           <Marquee />
           <Agenda />
-          <ResumoFimDeSemana />
+          {/* Mantido pronto para reativar quando houver conteúdo para o resumo. */}
+          {SHOW_WEEKEND_RECAP && <ResumoFimDeSemana />}
           <Lancamento />
           <Discografia />
           <Bio />
