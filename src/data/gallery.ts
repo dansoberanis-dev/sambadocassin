@@ -16,7 +16,7 @@ export const HOME_PREVIEW_PHOTOS: GalleryPhoto[] = PHOTO_NUMBERS.map((number, in
   alt: `Foto ${index + 1} da galeria do Samba do Cassin`,
 }));
 
-/** Oito fotos novas, exibidas na página dedicada da galeria. */
+/** Fotos adicionais exibidas apenas na página dedicada da galeria. */
 const EXTRA_GALLERY_PHOTOS: GalleryPhoto[] = [
   { src: '/images/galeria/galeria-extra-01.webp', alt: 'Roda de samba vista de cima, com o público ao redor' },
   { src: '/images/galeria/galeria-extra-02.webp', alt: 'Roda de samba cercada pelo público no salão' },
@@ -26,9 +26,17 @@ const EXTRA_GALLERY_PHOTOS: GalleryPhoto[] = [
   { src: '/images/galeria/galeria-extra-06.webp', alt: 'Cassin cantando e tocando cavaquinho' },
   { src: '/images/galeria/galeria-extra-07.webp', alt: 'Cassin tocando cavaquinho visto de lado' },
   { src: '/images/galeria/galeria-extra-08.webp', alt: 'Cantor interagindo com o público durante o samba' },
+  { src: '/images/galeria/galeria-extra-09.webp', alt: 'Músico de camisa azul cantando e tocando na roda de samba' },
+  { src: '/images/galeria/galeria-extra-10.webp', alt: 'Artista de terno branco e chapéu durante a apresentação' },
+  { src: '/images/galeria/galeria-extra-11.webp', alt: 'Mulheres dançando e aplaudindo durante o samba' },
+  { src: '/images/galeria/galeria-extra-12.webp', alt: 'Roda de samba com músicos e público reunidos no bar' },
+  { src: '/images/galeria/galeria-extra-13.webp', alt: 'Músicos tocando ao lado de artista de terno branco' },
+  { src: '/images/galeria/galeria-extra-14.webp', alt: 'Vista elevada da roda de samba e dos músicos' },
+  { src: '/images/galeria/galeria-extra-15.webp', alt: 'Cantor de perfil ao microfone durante o samba' },
+  { src: '/images/galeria/galeria-extra-16.webp', alt: 'Músico visto de costas tocando na roda de samba' },
 ];
 
-/** Página completa: 20 fotos originais + as 8 fotos adicionadas. */
+/** Página completa: 20 fotos originais + 16 fotos adicionadas. */
 export const GALLERY_PHOTOS: GalleryPhoto[] = [
   ...HOME_PREVIEW_PHOTOS,
   ...EXTRA_GALLERY_PHOTOS,
