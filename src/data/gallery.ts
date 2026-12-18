@@ -34,9 +34,11 @@ const EXTRA_GALLERY_PHOTOS: GalleryPhoto[] = [
   { src: '/images/galeria/galeria-extra-14.webp', alt: 'Vista elevada da roda de samba e dos músicos' },
   { src: '/images/galeria/galeria-extra-15.webp', alt: 'Cantor de perfil ao microfone durante o samba' },
   { src: '/images/galeria/galeria-extra-16.webp', alt: 'Músico visto de costas tocando na roda de samba' },
+  { src: '/images/galeria/galeria-extra-17.webp', alt: 'Cantora convidada cantando ao microfone durante o samba' },
+  { src: '/images/galeria/galeria-extra-18.webp', alt: 'Cantora se apresentando ao microfone diante do público' },
 ];
 
-/** Página completa: 20 fotos originais + 16 fotos adicionadas. */
+/** Página completa: 20 fotos originais + 18 fotos adicionadas. */
 export const GALLERY_PHOTOS: GalleryPhoto[] = [
   ...HOME_PREVIEW_PHOTOS,
   ...EXTRA_GALLERY_PHOTOS,
