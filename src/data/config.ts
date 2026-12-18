@@ -233,11 +233,11 @@ export const config = {
   /* --------------------- CONTATO --------------------- */
   contact: {
     /** 👉 PREENCHA com o WhatsApp do grupo (só números, com DDI 55 + DDD). Ex.: 5541999999999 */
-    whatsapp: '5541999436053',
-    whatsappDisplay: '(41) 99943-6053',
+    whatsapp: '5541991458110',
+    whatsappDisplay: '(41) 99145-8110',
     phone: '+554133334444',
     phoneDisplay: '(41) 3333-4444',
-    email: 'contato@sambadocassin.com.br',
+    email: 'casssinsite@gmail.com',
     manager: 'Cassin Vieira',
     managerRole: 'Idealizador & Direção Musical',
     area: 'Curitiba / PR — atendemos todo o Paraná',
